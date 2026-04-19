@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gra Wąż 3D</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Three.js (глобальный скрипт, не модуль) -->
+    <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <!-- The 3D canvas will be injected here -->
+    </div>
+
+    <!-- UI Overlay -->
+    <div id="ui-layer">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="glass-panel">
+                <h1>WĄŻ 3D</h1>
+                <button id="btn-start">Rozpocznij grę</button>
+                <div class="controls-hint">Sterowanie: Strzałki / WASD / Myszka</div>
+            </div>
+        </div>
+
+        <!-- HUD (Heads Up Display) -->
+        <div id="hud" class="screen">
+            <div class="score-display">Wynik: <span id="current-score">0</span></div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div id="game-over-screen" class="screen">
+            <div class="glass-panel">
+                <h2>KONIEC GRY</h2>
+                <p>Twój wynik: <span id="final-score">0</span></p>
+                <button id="btn-restart">Zagraj ponownie</button>
+                <button id="btn-menu">Do menu głównego</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Скрипты агентов (загружаются по порядку без ES-модулей для работы из file://) -->
+    <script src="js/textures.js"></script>
+    <script src="js/UIAgent.js"></script>
+    <script src="js/InputAgent.js"></script>
+    <script src="js/SnakeAgent.js"></script>
+    <script src="js/AppleAgent.js"></script>
+    <script src="js/BananaAgent.js"></script>
+    <script src="js/RenderAgent.js"></script>
+    <script src="js/GameAgent.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
